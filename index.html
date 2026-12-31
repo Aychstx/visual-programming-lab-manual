@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual Programming Lab Manual | Ayesha Qaisar</title><meta name="description" content="A hands-on lab for event-driven programming: build a small GUI from controls, edit properties, attach event handlers, run the preview, and read the generated code.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#F8EDE5;color:#1D2227;line-height:1.6}
+header{background:#172333;color:#F8EDE5;padding:18px 5vw;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+header b{font-size:1.05rem}header span{color:#E8CFC0;font-size:.9rem}header a{color:#fff}
+.hero{padding:56px 5vw 34px;background:linear-gradient(135deg,#F8EDE5,#E8CFC0)}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:.2em 0;color:#172333;max-width:900px}
+h2{color:#172333;margin-top:0}.tag{display:inline-block;background:#172333;color:#F8EDE5;padding:5px 12px;border-radius:999px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.lead{max-width:820px;font-size:1.08rem}main{padding:28px 5vw 50px;display:grid;gap:22px}
+.card{background:#fff;border:1px solid #E8CFC0;border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(23,35,51,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+button,.btn{background:#172333;color:#F8EDE5;border:0;padding:11px 18px;border-radius:999px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#1D2227}button.alt{background:#E8CFC0;color:#172333}button.on{background:#b7795a;color:#fff}
+input,select,textarea{width:100%;padding:12px;border:1px solid #D9B8A5;border-radius:12px;font:inherit;background:#fff}
+label{font-weight:600;display:block;margin:12px 0 6px}.bar{height:14px;background:#F8EDE5;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#b7795a,#172333);transition:width .5s}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.muted{color:#5a6470}.mono{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:#172333;color:#F8EDE5;padding:14px;border-radius:12px}
+.pill{display:inline-block;padding:6px 10px;margin:4px;border-radius:8px;background:#E8CFC0;font-family:ui-monospace,monospace}
+footer{background:#172333;color:#F8EDE5;padding:36px 5vw}footer a{color:#E8CFC0}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #E8CFC0;text-align:left;vertical-align:top}
+@media(max-width:640px){.card{padding:18px}}
+</style></head><body>
+<header><div><b>Ayesha Qaisar</b><br><span>Web Developer, Researcher, Mentor</span></div><nav><a href="https://ayeshaqaisar.aychstx.workers.dev">Portfolio Website</a> &nbsp; <a href="mailto:aychstx@gmail.com">aychstx@gmail.com</a></nav></header>
+<section class="hero"><span class="tag">Programming Education · Interactive Demo</span><h1>Visual Programming Lab Manual</h1><p class="lead">A hands-on lab for event-driven programming: build a small GUI from controls, edit properties, attach event handlers, run the preview, and read the generated code.</p>
+<p class="row"><a class="btn" href="#demo">Try the Interactive Demo</a><a class="btn" style="background:#fff;color:#172333" href="https://ayeshaqaisar.aychstx.workers.dev">Visit Ayesha Qaisar's Website</a></p></section>
+<main id="demo">
+<section class="card"><h2>Event-Driven GUI Builder</h2><p>Visual programming builds interfaces from components and connects behaviour through events. Add controls to the canvas, select one, edit its properties, attach an event handler, then run the preview.</p>
+<p class="row"><button onclick="add('label')">Add Label</button><button onclick="add('textbox')">Add Text Box</button><button onclick="add('button')">Add Button</button><button onclick="add('checkbox')">Add Check Box</button><button class="alt" onclick="resetDemo()">Reset</button></p>
+<div class="grid"><div><h3>Design Canvas</h3><div id="canvas" style="border:2px dashed #D9B8A5;border-radius:14px;padding:18px;min-height:220px;background:#F8EDE5"></div></div>
+<div><h3>Properties</h3><p class="muted" id="selinfo">Select a control on the canvas.</p>
+<label>Text</label><input id="proptext" oninput="edit()">
+<label>Event (for buttons)</label><select id="propevent" onchange="edit()"><option value="message">On Click → Show Message</option><option value="greet">On Click → Greet Text Box Value</option><option value="count">On Click → Increment Counter Label</option></select>
+<label>Message</label><input id="propmsg" value="Hello from Visual Programming!" oninput="edit()"></div></div></section>
+<section class="card"><h2>Run Preview</h2><div id="preview" style="border:1px solid #E8CFC0;border-radius:14px;padding:18px;min-height:120px"></div><p class="muted" id="runlog"></p></section>
+<section class="card"><h2>Generated Code (JavaScript Equivalent)</h2><pre class="mono" id="code" style="white-space:pre-wrap"></pre></section>
+<section class="card"><h2>Lab Exercises</h2><div id="labs"></div><p class="muted">Tick each exercise as you complete it in the builder above.</p></section>
+<section class="card"><h2>Concepts Covered</h2><table><tr><th>Concept</th><th>Explanation</th></tr>
+<tr><td>Controls &amp; Properties</td><td>Labels, text boxes, buttons and check boxes each expose properties such as text and visibility.</td></tr>
+<tr><td>Events</td><td>User actions (click, text changed, checked) trigger handler code.</td></tr>
+<tr><td>Event-Driven Flow</td><td>The program waits for events instead of running top-to-bottom once.</td></tr>
+<tr><td>Input Validation</td><td>Handlers should check input before using it — try the greeting with an empty text box.</td></tr></table></section>
+
+<section class="card"><h2>About This Project</h2><p>This is an educational, interactive portfolio demonstration built by <strong>Ayesha Qaisar — Web Developer, Researcher, Mentor</strong>. It reflects a full-stack approach to building clear, useful web experiences: thoughtful interface design, structured logic, and honest explanation of the underlying concepts.</p>
+<p class="row"><a class="btn" href="https://ayeshaqaisar.aychstx.workers.dev">Explore More Projects &amp; Services</a><a class="btn alt" href="mailto:aychstx@gmail.com">Contact: aychstx@gmail.com</a></p></section>
+</main><footer><strong>Ayesha Qaisar</strong> — Web Developer, Researcher, Mentor<br><a href="https://ayeshaqaisar.aychstx.workers.dev">ayeshaqaisar.aychstx.workers.dev</a> · <a href="mailto:aychstx@gmail.com">aychstx@gmail.com</a><p class="muted" style="color:#E8CFC0">Educational demonstration. No fabricated claims, results, or client data are presented.</p></footer>
+<script>
+let controls=[],sel=-1,counter=0,idc=0;
+function add(type){idc++;let def={label:'Label '+idc,textbox:'',button:'Button '+idc,checkbox:'Option '+idc};controls.push({id:idc,type,text:def[type],event:'message',msg:'Hello from Visual Programming!'});sel=controls.length-1;render()}
+function resetDemo(){controls=[];sel=-1;counter=0;add('label');controls[0].text='Welcome! Enter your name:';add('textbox');add('button');controls[2].text='Greet Me';controls[2].event='greet';sel=2;render()}
+function render(){document.getElementById('canvas').innerHTML=controls.map((c,i)=>`<div onclick="select(${i})" style="padding:10px;margin:8px 0;border-radius:10px;cursor:pointer;background:${i===sel?'#E8CFC0':'#fff'};border:1px solid #D9B8A5"><strong>${c.type}</strong> — ${c.text||'(empty)'}</div>`).join('')||'<p class="muted">Canvas is empty. Add a control above.</p>';
+let c=controls[sel];document.getElementById('selinfo').textContent=c?('Selected: '+c.type+' #'+c.id):'Select a control on the canvas.';
+if(c){document.getElementById('proptext').value=c.text;document.getElementById('propevent').value=c.event;document.getElementById('propmsg').value=c.msg}
+document.getElementById('preview').innerHTML=controls.map((c,i)=>{
+ if(c.type==='label')return `<p id="pv${i}">${c.text}</p>`;
+ if(c.type==='textbox')return `<p><input id="pv${i}" placeholder="Type here"></p>`;
+ if(c.type==='button')return `<p><button onclick="fire(${i})">${c.text}</button></p>`;
+ return `<p><label style="font-weight:400"><input type="checkbox" style="width:auto" onchange="document.getElementById('runlog').textContent='${c.text}: '+(this.checked?'checked':'unchecked')"> ${c.text}</label></p>`}).join('');
+document.getElementById('code').textContent=controls.map(c=>{
+ if(c.type==='button')return `// ${c.text} — click event\ndocument.getElementById('btn${c.id}').addEventListener('click', () => {\n  ${c.event==='greet'?"alert('Hello, ' + document.querySelector('input').value + '!');":c.event==='count'?'counter++; label.textContent = "Count: " + counter;':"alert('"+c.msg.replace(/'/g,"\\'")+"');"} \n});`;
+ return `// ${c.type}: "${c.text}"`}).join('\n\n')||'// Add controls to generate code.'}
+function select(i){sel=i;render()}
+function edit(){let c=controls[sel];if(!c)return;c.text=document.getElementById('proptext').value;c.event=document.getElementById('propevent').value;c.msg=document.getElementById('propmsg').value;render()}
+function fire(i){let c=controls[i];let log=document.getElementById('runlog');
+ if(c.event==='greet'){let tb=controls.findIndex(x=>x.type==='textbox');let v=tb>=0?document.getElementById('pv'+tb).value.trim():'';log.textContent=v?('Hello, '+v+'!'):'Please enter your name first (input validation).'}
+ else if(c.event==='count'){counter++;let li=controls.findIndex(x=>x.type==='label');if(li>=0)document.getElementById('pv'+li).textContent='Count: '+counter;log.textContent='Counter incremented to '+counter}
+ else log.textContent=c.msg}
+const LABS=['Add a label, a text box and a button to the canvas.','Set the button event to greet the text box value and test it.','Test input validation with an empty text box.','Create a counter using a label and the increment event.','Add a check box and observe its change event in the preview.'];
+document.getElementById('labs').innerHTML=LABS.map((l,i)=>`<p><label style="font-weight:400"><input type="checkbox" style="width:auto"> Exercise ${i+1}: ${l}</label></p>`).join('');
+resetDemo();
+</script></body></html>
